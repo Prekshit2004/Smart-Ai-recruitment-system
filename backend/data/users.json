@@ -1,0 +1,26 @@
+[
+  {
+    "userId": "USR001",
+    "email": "recruiter@company.com",
+    "password": "$2a$10$YP4cNqgkefq.xSRbOZSAEOEITW6a9o7c6344F/nrvvkd31yglE38S",
+    "role": "Recruiter",
+    "organizationId": "ORG001",
+    "name": "Emily Rose"
+  },
+  {
+    "userId": "USR002",
+    "email": "hiringmanager@company.com",
+    "password": "$2a$10$YP4cNqgkefq.xSRbOZSAEOEITW6a9o7c6344F/nrvvkd31yglE38S",
+    "role": "Hiring Manager",
+    "organizationId": "ORG001",
+    "name": "Dan Kowalski"
+  },
+  {
+    "userId": "USR003",
+    "email": "admin@company.com",
+    "password": "$2a$10$YP4cNqgkefq.xSRbOZSAEOEITW6a9o7c6344F/nrvvkd31yglE38S",
+    "role": "Organization Administrator",
+    "organizationId": "ORG001",
+    "name": "Prekshit Jain"
+  }
+]

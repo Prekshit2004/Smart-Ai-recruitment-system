@@ -1,0 +1,65 @@
+[
+  {
+    "interviewId": "INT001",
+    "applicationId": "APP001",
+    "candidateId": "E01",
+    "candidateName": "Aarav Mehta",
+    "jobId": "JOB001",
+    "jobTitle": "Software Engineer",
+    "interviewType": "Technical",
+    "interviewerIds": [
+      "USR001"
+    ],
+    "interviewerNames": [
+      "Prekshit Jain"
+    ],
+    "scheduledDateTime": "2026-07-10T14:00:00Z",
+    "meetingPlatform": "Google Meet",
+    "status": "Scheduled"
+  },
+  {
+    "interviewId": "INT002",
+    "applicationId": "APP002",
+    "candidateId": "A01",
+    "candidateName": "Rahul Sharma",
+    "jobId": "JOB001",
+    "jobTitle": "Software Engineer",
+    "interviewType": "Technical",
+    "interviewerIds": [
+      "USR001",
+      "USR002"
+    ],
+    "interviewerNames": [
+      "Prekshit Jain",
+      "Dan Kowalski"
+    ],
+    "scheduledDateTime": "2026-07-06T10:00:00Z",
+    "meetingPlatform": "Google Meet",
+    "status": "Completed",
+    "feedback": {
+      "technicalScore": 7,
+      "communicationScore": 8,
+      "problemSolvingScore": 6,
+      "comments": "Decent communication, but lacks microservices and distributed cloud stack knowledge.",
+      "recommendation": "Hold"
+    }
+  },
+  {
+    "interviewId": "INT003",
+    "applicationId": "APP_E01",
+    "candidateId": "E01",
+    "candidateName": "Aarav Mehta",
+    "jobId": "JOB001",
+    "jobTitle": "Software Engineer",
+    "interviewType": "Technical",
+    "interviewerIds": [
+      "USR001"
+    ],
+    "interviewerNames": [
+      "Emily Rose"
+    ],
+    "scheduledDateTime": "2026-07-15T04:30:00.000Z",
+    "meetingPlatform": "Google Meet",
+    "status": "Scheduled"
+  }
+]

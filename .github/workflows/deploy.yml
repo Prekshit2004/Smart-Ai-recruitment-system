@@ -1,0 +1,138 @@
+name: Deploy to Google Cloud Run (Separate Frontend & Backend)
+
+on:
+  push:
+    branches:
+      - main # Trigger pipeline on push to main branch
+
+env:
+  GAR_LOCATION: us-central1               # GCP Artifact Registry Region
+  REGION: us-central1                     # Cloud Run Region
+  BACKEND_SERVICE: smart-recruitment-backend
+  FRONTEND_SERVICE: smart-recruitment-frontend
+
+jobs:
+  deploy-backend:
+    name: Build & Deploy Backend
+    runs-on: ubuntu-latest
+    outputs:
+      backend_url: ${{ steps.deploy.outputs.url }}
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Google Auth
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      # Create backend Docker registry if not exists
+      - name: Create Backend Repository (if not exists)
+        run: |
+          gcloud artifacts repositories create ${{ env.BACKEND_SERVICE }} \
+            --repository-format=docker \
+            --location=${{ env.GAR_LOCATION }} \
+            --description="Docker repository for Backend API" \
+            || true
+
+      # Configure Docker auth
+      - name: Configure Docker Authenticator
+        run: |
+          gcloud auth configure-docker ${{ env.GAR_LOCATION }}-docker.pkg.dev --quiet
+
+      # Set up Docker Buildx
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      # Build and push Backend image
+      - name: Build and Push Backend Container
+        uses: docker/build-push-action@v5
+        with:
+          context: ./backend
+          file: ./backend/Dockerfile
+          push: true
+          tags: |
+            ${{ env.GAR_LOCATION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${{ env.BACKEND_SERVICE }}/${{ env.BACKEND_SERVICE }}:${{ github.sha }}
+            ${{ env.GAR_LOCATION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${{ env.BACKEND_SERVICE }}/${{ env.BACKEND_SERVICE }}:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # Deploy Backend to Cloud Run
+      - name: Deploy Backend to Cloud Run
+        id: deploy
+        uses: google-github-actions/deploy-cloudrun@v2
+        with:
+          service: ${{ env.BACKEND_SERVICE }}
+          region: ${{ env.REGION }}
+          image: ${{ env.GAR_LOCATION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${{ env.BACKEND_SERVICE }}/${{ env.BACKEND_SERVICE }}:${{ github.sha }}
+          flags: --allow-unauthenticated
+
+  deploy-frontend:
+    name: Build & Deploy Frontend
+    runs-on: ubuntu-latest
+    needs: deploy-backend
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Google Auth
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      # Create frontend Docker registry if not exists
+      - name: Create Frontend Repository (if not exists)
+        run: |
+          gcloud artifacts repositories create ${{ env.FRONTEND_SERVICE }} \
+            --repository-format=docker \
+            --location=${{ env.GAR_LOCATION }} \
+            --description="Docker repository for Frontend static site" \
+            || true
+
+      # Configure Docker auth
+      - name: Configure Docker Authenticator
+        run: |
+          gcloud auth configure-docker ${{ env.GAR_LOCATION }}-docker.pkg.dev --quiet
+
+      # Set up Docker Buildx
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      # Build and push Frontend image (injecting the live backend URL)
+      - name: Build and Push Frontend Container
+        uses: docker/build-push-action@v5
+        with:
+          context: ./frontend
+          file: ./frontend/Dockerfile
+          push: true
+          build-args: |
+            VITE_API_URL=${{ needs.deploy-backend.outputs.backend_url }}
+          tags: |
+            ${{ env.GAR_LOCATION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${{ env.FRONTEND_SERVICE }}/${{ env.FRONTEND_SERVICE }}:${{ github.sha }}
+            ${{ env.GAR_LOCATION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${{ env.FRONTEND_SERVICE }}/${{ env.FRONTEND_SERVICE }}:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # Deploy Frontend to Cloud Run
+      - name: Deploy Frontend to Cloud Run
+        id: deploy
+        uses: google-github-actions/deploy-cloudrun@v2
+        with:
+          service: ${{ env.FRONTEND_SERVICE }}
+          region: ${{ env.REGION }}
+          image: ${{ env.GAR_LOCATION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${{ env.FRONTEND_SERVICE }}/${{ env.FRONTEND_SERVICE }}:${{ github.sha }}
+          flags: --allow-unauthenticated
+
+      # Show the output URL
+      - name: Show live URLs
+        run: |
+          echo "Backend live at: ${{ needs.deploy-backend.outputs.backend_url }}"
+          echo "Frontend live at: ${{ steps.deploy.outputs.url }}"

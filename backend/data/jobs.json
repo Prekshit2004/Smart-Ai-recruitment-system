@@ -1,0 +1,159 @@
+[
+  {
+    "jobId": "JOB001",
+    "jobTitle": "Software Engineer",
+    "departmentId": "DEP001",
+    "departmentName": "Engineering",
+    "location": "San Francisco, CA (Hybrid)",
+    "employmentType": "Full-Time",
+    "experience": 3,
+    "requiredSkills": [
+      "Java",
+      "Python",
+      "Go",
+      "TypeScript",
+      "RESTful APIs",
+      "Databases",
+      "Git",
+      "CI/CD"
+    ],
+    "salaryRange": {
+      "min": 160000,
+      "max": 190000
+    },
+    "status": "Active",
+    "postedDate": "2026-06-18"
+  },
+  {
+    "jobId": "JOB002",
+    "jobTitle": "Data Analyst",
+    "departmentId": "DEP005",
+    "departmentName": "Data & Analytics",
+    "location": "Remote (US)",
+    "employmentType": "Full-Time",
+    "experience": 1,
+    "requiredSkills": [
+      "SQL",
+      "Tableau",
+      "Power BI",
+      "Looker",
+      "Advanced Excel"
+    ],
+    "salaryRange": {
+      "min": 140000,
+      "max": 160000
+    },
+    "status": "Active",
+    "postedDate": "2026-06-20"
+  },
+  {
+    "jobId": "JOB003",
+    "jobTitle": "Product Manager",
+    "departmentId": "DEP004",
+    "departmentName": "Product",
+    "location": "Remote (US)",
+    "employmentType": "Full-Time",
+    "experience": 4,
+    "requiredSkills": [
+      "Product Roadmap",
+      "Analytics",
+      "Agile/Scrum",
+      "Stakeholder Management",
+      "Discovery Sessions"
+    ],
+    "salaryRange": {
+      "min": 150000,
+      "max": 180000
+    },
+    "status": "Active",
+    "postedDate": "2026-06-21"
+  },
+  {
+    "jobId": "JOB004",
+    "jobTitle": "AI Engineer",
+    "departmentId": "DEP006",
+    "departmentName": "Engineering — AI/ML",
+    "location": "Remote (US)",
+    "employmentType": "Full-Time",
+    "experience": 3,
+    "requiredSkills": [
+      "Python",
+      "PyTorch",
+      "TensorFlow",
+      "MLOps",
+      "AWS SageMaker",
+      "Vertex AI",
+      "Azure ML"
+    ],
+    "salaryRange": {
+      "min": 170000,
+      "max": 200000
+    },
+    "status": "Active",
+    "postedDate": "2026-06-22"
+  },
+  {
+    "jobId": "JOB005",
+    "jobTitle": "Business Analyst",
+    "departmentId": "DEP007",
+    "departmentName": "Business Operations",
+    "location": "London, UK (Hybrid)",
+    "employmentType": "Full-Time",
+    "experience": 3,
+    "requiredSkills": [
+      "Excel",
+      "Visio",
+      "Lucidchart",
+      "Process Mapping",
+      "Agile/Waterfall"
+    ],
+    "salaryRange": {
+      "min": 150000,
+      "max": 180000
+    },
+    "status": "Active",
+    "postedDate": "2026-06-23"
+  },
+  {
+    "jobId": "JOB006",
+    "jobTitle": "Staff Reliability Engineer",
+    "departmentId": "DEP001",
+    "departmentName": "Engineering",
+    "location": "Austin, TX (Remote)",
+    "employmentType": "Full-time",
+    "experience": 3,
+    "requiredSkills": [
+      "Kubernetes",
+      "AWS",
+      "Go",
+      "Python"
+    ],
+    "salaryRange": {
+      "min": 180000,
+      "max": 220000
+    },
+    "status": "Active",
+    "description": "This is a reliability engineer position to ensure systems run perfectly.",
+    "postedDate": "2026-07-09"
+  },
+  {
+    "jobId": "JOB007",
+    "jobTitle": "Senion Backend Engineer",
+    "departmentId": "DEP001",
+    "departmentName": "Engineering",
+    "location": "San Fransisco, Hybrid or remote",
+    "employmentType": "Full-time",
+    "experience": 3,
+    "requiredSkills": [
+      "Node.js",
+      "TypeSQL"
+    ],
+    "salaryRange": {
+      "min": 10000,
+      "max": 13000
+    },
+    "status": "Active",
+    "description": "Helps in the upper level backend projects",
+    "postedDate": "2026-07-09"
+  }
+]
